@@ -866,11 +866,11 @@ export const PUBLIC_SERVICES_FULL: PublicServiceDetail[] = [
     id: 'pub-lavavajillas',
     number: '03',
     group: 'cafe-lavado',
-    title: 'Lavavajillas Industriales y Lavacopas',
-    shortTitle: 'Lavavajillas Winterhalter, Hobart y Ecomax',
+    title: 'Máquinas Lavalozas, Lavavajillas y Lavacopas',
+    shortTitle: 'Lavalozas y Lavavajillas (Winterhalter, Hobart, Ecomax)',
     brands: 'Winterhalter (UC / PT) · Hobart (AMX / FX / CN) · Ecomax by Hobart (402 / 502 / 602)',
     summary:
-      'Soporte especializado para equipos bajomesa, de capota y trenes de lavado con sanitización garantizada a 82–85 °C y cristalería impecable sin manchas.',
+      'Reparación y mantenimiento en Monterrey para máquinas lavalozas industriales bajomesa, de capota y trenes de lavado con sanitización a 82–85 °C y cristalería impecable sin manchas.',
     deliverables: [
       'Calibración de bombas peristálticas de detergente y abrillantador.',
       'Reparación de boilers de enjuague, sensores de nivel, brazos y resistencias.',
@@ -879,7 +879,7 @@ export const PUBLIC_SERVICES_FULL: PublicServiceDetail[] = [
     benefit: 'Copas cristalinas sin secado manual y cumplimiento sanitario auditable.',
     avgTimeLabel: '60 min prom.',
     image: espressoDishwasherImg,
-    imageAlt: 'Servicio técnico especializado a lavavajillas industrial Winterhalter y Hobart en cocina profesional',
+    imageAlt: 'Reparación especializada de máquina lavaloza y lavavajillas industrial Winterhalter y Hobart en Monterrey',
   },
   {
     id: 'pub-freidoras',
@@ -974,7 +974,7 @@ export const PUBLIC_BRANDS_DIRECTORY: PublicBrandSpecialist[] = [
   {
     id: 'winterhalter',
     name: 'Winterhalter',
-    category: 'Lavavajillas y Lavacopas',
+    category: 'Lavalozas y Lavacopas',
     serviceLineId: 'pub-lavavajillas',
     models: 'Serie UC (UC-S, UC-M, UC-L, UC-XL) y Serie PT (PT-M, PT-L)',
     commonFaultsResolved: [
@@ -987,7 +987,7 @@ export const PUBLIC_BRANDS_DIRECTORY: PublicBrandSpecialist[] = [
   {
     id: 'hobart',
     name: 'Hobart',
-    category: 'Lavavajillas de Alto Volumen',
+    category: 'Máquinas Lavalozas de Alto Volumen',
     serviceLineId: 'pub-lavavajillas',
     models: 'Capota AMX / AM15, Bajomesa FX / LX, Trenes de arrastre CN / CL',
     commonFaultsResolved: [
@@ -1000,7 +1000,7 @@ export const PUBLIC_BRANDS_DIRECTORY: PublicBrandSpecialist[] = [
   {
     id: 'ecomax',
     name: 'Ecomax',
-    category: 'Lavavajillas Comerciales (by Hobart)',
+    category: 'Lavalozas Comerciales (by Hobart)',
     serviceLineId: 'pub-lavavajillas',
     models: 'Ecomax 402, Ecomax 502, Ecomax 602, Ecomax Plus',
     commonFaultsResolved: [
@@ -1168,7 +1168,7 @@ export const PUBLIC_FAQS: PublicFaqItem[] = [
     id: 'faq-4',
     question: '¿Emiten factura CFDI 4.0 y reportes válidos para auditorías Distintivo H?',
     answer:
-      'Sí. Todos nuestros servicios incluyen facturación electrónica CFDI 4.0 inmediata y reporte técnico digital vinculado al Pasaporte QR de cada equipo, con evidencia fotográfica, temperaturas verificadas (enjuague 82–85 °C en lavavajillas y rangos de conservación/congelación en cámaras frías) listos para Distintivo H.',
+      'Sí. Todos nuestros servicios incluyen facturación electrónica CFDI 4.0 inmediata y reporte técnico digital vinculado al Pasaporte QR de cada equipo, con evidencia fotográfica, temperaturas verificadas (enjuague 82–85 °C en máquinas lavalozas y lavavajillas, y rangos de conservación/congelación en cámaras frías) listos para Distintivo H.',
   },
   {
     id: 'faq-5',

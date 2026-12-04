@@ -9,6 +9,7 @@ import {
   FileCheck2,
   MapPin,
   Menu,
+  MessageCircle,
   Phone,
   QrCode,
   ShieldCheck,
@@ -32,6 +33,12 @@ interface PublicWebsiteProps {
 }
 
 type ContactMode = 'diagnosticos' | 'urgencia' | 'poliza';
+
+const DIRECT_WHATSAPP_URL =
+  'https://wa.me/528120064193?text=' +
+  encodeURIComponent(
+    'Hola Repara 911 Monterrey, necesito atención para un equipo de cocina industrial o refrigeración. ¿Me pueden apoyar?'
+  );
 
 const CONTACT_MODE_LABELS: Record<ContactMode, { title: string; subtitle: string; cta: string }> = {
   diagnosticos: {
@@ -231,15 +238,15 @@ export const PublicWebsite: React.FC<PublicWebsiteProps> = ({ onOpenInternalHub 
             </a>
           </nav>
 
-          {/* Zone 3: 1 Primary CTA button */}
+          {/* Zone 3: 1 Primary direct call CTA */}
           <div className="flex items-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => prefillAndGoToContact({ mode: 'urgencia' })}
-              className="hidden sm:inline-flex items-center px-4 py-2 text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            <a
+              href="tel:+528120064193"
+              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
-              Solicitar Técnico
-            </button>
+              <Phone className="w-3.5 h-3.5" />
+              81 2006 4193
+            </a>
             <button
               type="button"
               aria-label="Abrir menú de navegación"
@@ -271,13 +278,24 @@ export const PublicWebsite: React.FC<PublicWebsiteProps> = ({ onOpenInternalHub 
                 Contacto
               </a>
             </div>
-            <button
-              type="button"
-              onClick={() => prefillAndGoToContact({ mode: 'urgencia' })}
-              className="w-full py-2.5 px-4 text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 rounded-lg cursor-pointer"
-            >
-              Solicitar Técnico Ahora
-            </button>
+            <div className="grid grid-cols-2 gap-2.5 pt-1">
+              <a
+                href="tel:+528120064193"
+                className="py-2.5 px-3 text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 rounded-lg inline-flex items-center justify-center gap-1.5"
+              >
+                <Phone className="w-3.5 h-3.5" />
+                Llamar Ahora
+              </a>
+              <a
+                href={DIRECT_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-2.5 px-3 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg inline-flex items-center justify-center gap-1.5"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                WhatsApp
+              </a>
+            </div>
           </div>
         )}
       </header>
@@ -309,32 +327,52 @@ export const PublicWebsite: React.FC<PublicWebsiteProps> = ({ onOpenInternalHub 
                   <p className="text-base text-slate-300 leading-relaxed max-w-2xl">
                     Ingeniería técnica directa para{' '}
                     <strong className="text-white">
-                      Hornos Rational y Unox, Capuchineras Bezzera, Lavavajillas Winterhalter,
-                      Hobart y Ecomax, Freidoras, Salamandras y Cámaras de Refrigeración
+                      Hornos Rational y Unox, Capuchineras Bezzera, Máquinas Lavalozas y Lavavajillas
+                      Winterhalter, Hobart y Ecomax, Freidoras, Salamandras y Cámaras de Refrigeración
                     </strong>
                     . Respaldamos cada intervención con refacciones OEM, bitácora digital QR y
                     Garantía Escrita de 365 Días.
                   </p>
                 </div>
 
-                {/* Primary + Secondary CTAs */}
+                {/* Primary Direct Contact + Secondary CTAs */}
                 <div className="space-y-4">
-                  <div className="flex flex-wrap items-center gap-4">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <a
+                      href="tel:+528120064193"
+                      className="px-6 py-3.5 text-sm font-semibold text-white bg-orange-600 hover:bg-orange-700 rounded-lg transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0"
+                    >
+                      <Phone className="w-4 h-4" />
+                      Llamar 81 2006 4193
+                    </a>
+
+                    <a
+                      href={DIRECT_WHATSAPP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-6 py-3.5 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0"
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                      WhatsApp Directo
+                    </a>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3">
                     <button
                       type="button"
                       onClick={() => prefillAndGoToContact({ mode: 'diagnosticos' })}
-                      className="px-6 py-3.5 text-sm font-semibold text-white bg-orange-600 hover:bg-orange-700 rounded-lg transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+                      className="px-4 py-2.5 text-xs font-semibold text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       Activar 5 Diagnósticos Gratuitos
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight className="w-3.5 h-3.5 text-orange-400" />
                     </button>
 
                     <button
                       type="button"
                       onClick={handleDownloadPdf}
-                      className="px-5 py-3.5 text-sm font-semibold text-slate-200 hover:text-white border border-slate-700 hover:border-slate-500 rounded-lg transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+                      className="px-4 py-2.5 text-xs font-semibold text-slate-200 hover:text-white border border-slate-700 hover:border-slate-500 rounded-lg transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
                     >
-                      <Download className="w-4 h-4 text-orange-400" />
+                      <Download className="w-3.5 h-3.5 text-orange-400" />
                       Descargar Carta de Servicios (.PDF)
                     </button>
                   </div>
@@ -679,7 +717,7 @@ export const PublicWebsite: React.FC<PublicWebsiteProps> = ({ onOpenInternalHub 
                   </h3>
                   <p className="text-sm text-slate-600 mt-2 leading-relaxed">
                     Colocamos una placa discreta en acero cepillado en cada horno, cafetera,
-                    lavavajillas, freidora o cámara fría. Tu chef o gerente escanea con su
+                    máquina lavaloza, freidora o cámara fría. Tu chef o gerente escanea con su
                     celular y el reporte llega directo al ingeniero de zona con modelo y serie ya
                     registrados.
                   </p>
@@ -1342,7 +1380,7 @@ export const PublicWebsite: React.FC<PublicWebsiteProps> = ({ onOpenInternalHub 
       </main>
 
       {/* Quiet Corporate Footer */}
-      <footer className="bg-slate-950 text-slate-400 py-12 border-t border-slate-800 text-xs">
+      <footer className="bg-slate-950 text-slate-400 pt-12 pb-24 md:pb-12 border-t border-slate-800 text-xs">
         <div className="max-w-[1280px] mx-auto px-6 space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
             <div className="md:col-span-5 space-y-2.5">
@@ -1351,8 +1389,9 @@ export const PublicWebsite: React.FC<PublicWebsiteProps> = ({ onOpenInternalHub 
               </span>
               <p className="text-slate-400 leading-relaxed max-w-md">
                 Ingeniería especializada en reparación y mantenimiento de hornos Rational y Unox,
-                capuchineras Bezzera, lavavajillas Winterhalter, Hobart y Ecomax, freidoras,
-                salamandras y cámaras de refrigeración en Monterrey y San Pedro Garza García.
+                capuchineras Bezzera, máquinas lavalozas y lavavajillas Winterhalter, Hobart y
+                Ecomax, freidoras, salamandras y cámaras de refrigeración en Monterrey y San Pedro
+                Garza García.
               </p>
             </div>
 
@@ -1401,6 +1440,28 @@ export const PublicWebsite: React.FC<PublicWebsiteProps> = ({ onOpenInternalHub 
           </div>
         </div>
       </footer>
+
+      {/* Fixed Mobile 1-Tap Conversion Bar (Call + WhatsApp) */}
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-slate-950/95 backdrop-blur-xs border-t border-slate-800 px-3 py-2.5">
+        <div className="grid grid-cols-2 gap-2.5">
+          <a
+            href="tel:+528120064193"
+            className="py-3 px-3 text-xs font-semibold text-white bg-orange-600 active:bg-orange-700 rounded-lg inline-flex items-center justify-center gap-1.5"
+          >
+            <Phone className="w-4 h-4 shrink-0" />
+            Llamar 81 2006 4193
+          </a>
+          <a
+            href={DIRECT_WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="py-3 px-3 text-xs font-semibold text-white bg-emerald-600 active:bg-emerald-700 rounded-lg inline-flex items-center justify-center gap-1.5"
+          >
+            <MessageCircle className="w-4 h-4 shrink-0" />
+            WhatsApp Directo
+          </a>
+        </div>
+      </div>
     </div>
   );
 };
